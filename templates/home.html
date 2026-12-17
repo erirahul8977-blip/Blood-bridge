@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Donate Blood, Save Lives{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="pulse-dot"></span> A community that cares</span>
+      <h1>Donate blood.<br><span>Save lives.</span></h1>
+      <p>BloodBridge brings voluntary donors and people requesting blood closer together—with clear information and a caring community.</p>
+      <div class="hero-actions"><a class="button" href="{{ url_for('auth.register', role='donor') }}">Register as a donor <span>→</span></a><a class="button button-outline" href="{{ url_for('auth.register', role='recipient') }}">Request blood</a></div>
+      <div class="hero-note">A little time can make a life-changing difference.</div>
+    </div>
+    <div class="hero-art" aria-label="Illustration of a blood donation bag">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="art-caption art-caption-top"><span class="caption-icon">♥</span><span><b>1 Donation = 3 Lives</b><small>Safe, voluntary &amp; vital</small></span></div>
+      <div class="blood-bag"><div class="bag-cap"></div><div class="bag-label"><span>♥</span><b>GIVE<br>HOPE</b><small>ONE DONATION<br>AT A TIME</small></div><div class="bag-line"></div><div class="bag-drop">♥</div></div>
+      <div class="art-caption"><span class="caption-icon">✚</span><span><b>Every donor matters</b><small>Be someone’s reason to smile</small></span></div>
+    </div>
+  </div>
+</section>
+<section class="trust-strip"><div class="container trust-inner"><span><b>{{ counts.donors }}</b> available donors</span><i></i><span><b>{{ counts.requests }}</b> requests awaiting review</span><i></i><span>Community powered care</span></div></section>
+<section class="section"><div class="container"><div class="section-heading"><span class="eyebrow">WHY IT MATTERS</span><h2>One simple act.<br><span class="text-red">A world of difference.</span></h2><p>Blood cannot be manufactured. It depends on generous people choosing to give.</p></div><div class="card-grid three">
+  <article class="feature-card"><div class="icon-circle">♡</div><h3>Give with purpose</h3><p>Join a caring community and make your willingness to donate visible when you are available.</p></article>
+  <article class="feature-card"><div class="icon-circle">✚</div><h3>Find a connection</h3><p>Recipients can search participating donors by blood group and city without public phone numbers.</p></article>
+  <article class="feature-card"><div class="icon-circle">⌂</div><h3>Stay informed</h3><p>Keep requests, donation history, and community stock records organized in one place.</p></article>
+</div></div></section>
+<section class="section section-tint"><div class="container"><div class="section-heading"><span class="eyebrow">HOW IT WORKS</span><h2>Good things happen <span class="text-red">together.</span></h2></div><div class="steps-grid">
+  <article class="step"><span>01</span><h3>Create an account</h3><p>Join as a donor or recipient and add your basic details.</p></article><article class="step"><span>02</span><h3>Connect responsibly</h3><p>Search local donor availability or submit a request for review.</p></article><article class="step"><span>03</span><h3>Professionals take over</h3><p>Authorized professionals handle screening, matching, and fulfillment.</p></article>
+</div></div></section>
+<section class="cta-band"><div class="container cta-inner"><div><span class="eyebrow eyebrow-light">BE THE BRIDGE</span><h2>Someone out there needs your kindness.</h2><p>Take the first step today.</p></div><a class="button button-white" href="{{ url_for('auth.register', role='donor') }}">Join BloodBridge <span>→</span></a></div></section>
+<section class="safety-note container"><b>Important:</b> BloodBridge is an academic demonstration system, not a certified blood bank. It does not determine clinical compatibility or donor eligibility.</section>
+{% endblock %}

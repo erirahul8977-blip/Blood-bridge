@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Administrator dashboard{% endblock %}
+{% block content %}
+<section class="page-hero compact admin-hero"><div class="container"><span class="eyebrow">ADMINISTRATION</span><h1>System overview.</h1><p>Manage demonstration records and review outstanding requests.</p></div></section>
+<section class="section"><div class="container"><div class="stats-grid four"><div class="stat-card"><span>Donors</span><strong>{{ stats.donors }}</strong><small>Registered accounts</small></div><div class="stat-card"><span>Recipients</span><strong>{{ stats.recipients }}</strong><small>Registered accounts</small></div><div class="stat-card"><span>Pending requests</span><strong>{{ stats.pending }}</strong><small>Awaiting review</small></div><div class="stat-card"><span>Recorded stock</span><strong>{{ stats.stock }}</strong><small>Units in the demo ledger</small></div></div>
+<div class="admin-links"><a href="{{ url_for('admin.donors') }}">Manage donors <span>→</span></a><a href="{{ url_for('admin.recipients') }}">View recipients <span>→</span></a><a href="{{ url_for('admin.requests') }}">Review requests <span>→</span></a><a href="{{ url_for('admin.inventory') }}">Manage inventory <span>→</span></a></div>
+<div class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">STOCK LEDGER</span><h2>Inventory snapshot</h2></div><a class="text-link" href="{{ url_for('admin.inventory') }}">Update inventory →</a></div><div class="inventory-grid compact-grid">{% for item in inventory %}<article class="inventory-card"><div class="inventory-mark">✚</div><div><span>{{ item.blood_group }}</span><strong>{{ item.units }} <small>units</small></strong></div></article>{% endfor %}</div></div>
+<p class="safety-note">Administrators must only record verified donation and stock information. This system must not be used to make clinical decisions.</p></div></section>
+{% endblock %}

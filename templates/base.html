@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c62838">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/bloodbridge-icon.svg') }}">
+  <title>{% block title %}BloodBridge{% endblock %} · BloodBridge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <script>
+    if (!sessionStorage.getItem("bloodbridge_entered") && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      document.body.classList.add("is-entering");
+    } else {
+      document.body.classList.add("is-entered");
+    }
+  </script>
+  <div id="entrance-overlay" class="entrance-overlay" aria-hidden="true">
+    <div class="entrance-inner">
+      <div class="entrance-rings">
+        <span></span>
+        <span></span>
+      </div>
+      <div class="entrance-drop-wrap">
+        <svg class="entrance-drop-svg" viewBox="0 0 64 64" width="76" height="76">
+          <path fill="#c62838" d="M32 3C25 14 12 28 12 41a20 20 0 0 0 40 0C52 28 39 14 32 3Z"/>
+          <path class="drop-heart" fill="#fff" d="M32 48.5c-1.2-.8-10-6.8-10-12.5a5.8 5.8 0 0 1 10-3.9 5.8 5.8 0 0 1 10 3.9c0 5.7-8.8 11.7-10 12.5Z"/>
+        </svg>
+      </div>
+      <svg class="entrance-ecg" viewBox="0 0 220 44" width="220" height="44">
+        <polyline class="ecg-line" fill="none" stroke="#c62838" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
+          points="0,24 54,24 68,24 78,10 88,36 98,6 108,34 116,24 140,24 152,17 162,24 220,24"/>
+      </svg>
+      <div class="entrance-brand">
+        <strong>Blood<span>Bridge</span></strong>
+        <small>CARE THAT CONNECTS</small>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="{{ url_for('main.home') }}"><span class="brand-drop">♥</span><span>Blood<span>Bridge</span><small>CARE THAT CONNECTS</small></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ url_for('main.about') }}">About</a>
+        <a href="{{ url_for('main.inventory') }}">Inventory</a>
+        <a href="{{ url_for('main.contact') }}">Contact</a>
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('auth.profile') }}">My profile</a>
+          <form class="nav-logout" method="post" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="nav-link" type="submit">Log out</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}">Log in</a>
+          <a class="button button-small" href="{{ url_for('auth.register', role='donor') }}">Become a donor</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container flashes" aria-live="polite">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand brand-footer" href="{{ url_for('main.home') }}"><span class="brand-drop">♥</span><span>Blood<span>Bridge</span><small>CARE THAT CONNECTS</small></span></a><p>Connecting people and communities through voluntary blood donation.</p></div>
+      <div><strong>Explore</strong><a href="{{ url_for('main.about') }}">About us</a><a href="{{ url_for('main.inventory') }}">Blood inventory</a><a href="{{ url_for('main.contact') }}">Contact</a></div>
+      <div><strong>Contact</strong><span>hello@bloodbridge.local</span><span>Academic demonstration project</span></div>
+    </div>
+    <div class="footer-bottom">© 2026 BloodBridge · For educational use only. Clinical decisions belong to authorized professionals.</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">GET IN TOUCH</span><h1>We’re listening.</h1><p>Questions about this academic demonstration? Send a note to the project team.</p></div></section>
+<section class="section"><div class="container form-layout"><div><h2>Contact BloodBridge</h2><p>Messages are stored locally in the project database. No external email service is connected.</p><div class="contact-detail"><b>Email</b><span>hello@bloodbridge.local</span></div><div class="contact-detail"><b>Project</b><span>BloodBridge · BTech academic demonstration</span></div></div><form class="panel form-stack" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
+  <label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+  <label>Message<textarea name="message" rows="5" required minlength="10" maxlength="2000"></textarea></label>
+  <button class="button" type="submit">Send message <span>→</span></button>
+</form></div></section>
+{% endblock %}

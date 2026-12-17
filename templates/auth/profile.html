@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">ACCOUNT SETTINGS</span><h1>My profile</h1><p>Update your contact and account details.</p></div></section>
+<section class="section"><div class="container narrow-copy"><form class="panel form-stack" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Full name<input name="name" required maxlength="100" value="{{ user.name }}"></label>
+  <label>Email address<input name="email" type="email" required maxlength="254" value="{{ user.email }}"></label>
+  {% if user.role != 'admin' %}
+  <div class="field-grid"><label>Phone number<input name="phone" type="tel" required maxlength="20" value="{{ details.phone }}"></label><label>City<input name="city" required maxlength="100" value="{{ details.city }}"></label></div>
+  {% endif %}
+  {% if user.role == 'donor' %}
+  <div class="field-grid"><label>Age<input name="age" type="number" min="18" max="100" required value="{{ details.age }}"></label><label>Blood group<select name="blood_group">{% for group in blood_groups %}<option {% if group == details.blood_group %}selected{% endif %}>{{ group }}</option>{% endfor %}</select></label></div>
+  <label class="check-label"><input type="checkbox" name="phone_consent" {% if details.phone_consent %}checked{% endif %}> I consent to administrators sharing my phone for coordination.</label>
+  {% endif %}
+  <button class="button" type="submit">Save changes</button>
+</form></div></section>
+{% endblock %}

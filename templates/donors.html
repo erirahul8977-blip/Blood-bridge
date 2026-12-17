@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Find donors{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">COMMUNITY SEARCH</span><h1>Find available donors.</h1><p>Search by blood group and city. Public results never show donor phone numbers.</p></div></section>
+<section class="section"><div class="container"><form class="filter-bar panel" method="get">
+  <label>Blood group<select name="blood_group"><option value="">All groups</option>{% for group in blood_groups %}<option {% if selected_group == group %}selected{% endif %}>{{ group }}</option>{% endfor %}</select></label>
+  <label>City<input name="city" value="{{ city }}" maxlength="100" placeholder="e.g. Springfield"></label><button class="button" type="submit">Search donors</button><a class="text-link" href="{{ url_for('main.donors') }}">Clear</a>
+</form><div class="results-heading"><h2>Available in the community</h2><span>{{ donors|length }} result{% if donors|length != 1 %}s{% endif %}</span></div>
+{% if donors %}<div class="card-grid three">{% for donor in donors %}<article class="donor-card panel"><div class="donor-blood">{{ donor.blood_group }}</div><div><span class="eyebrow">AVAILABLE DONOR</span><h3>{{ donor.name.split()[0] }} · {{ donor.city }}</h3><p>Donor has marked themselves as available.</p></div><span class="privacy-label">Phone kept private</span></article>{% endfor %}</div>{% else %}<div class="panel empty-state">No available donors matched your search. Try another city or blood group.</div>{% endif %}
+<p class="safety-note">This list is for coordination only and does not indicate donor eligibility or clinical compatibility. Contact must be coordinated through authorized professionals.</p></div></section>
+{% endblock %}

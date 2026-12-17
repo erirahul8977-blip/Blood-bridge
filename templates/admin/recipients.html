@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Registered recipients{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">ADMIN · RECIPIENTS</span><h1>Registered recipients.</h1><p>Recipient details are visible only to administrators.</p></div></section>
+<section class="section"><div class="container"><div class="panel table-panel"><div class="panel-heading"><h2>Recipient accounts</h2><span class="badge">{{ recipients|length }} recipients</span></div>{% if recipients %}<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Account</th></tr></thead><tbody>{% for item in recipients %}<tr><td>{{ item.name }}</td><td>{{ item.email }}</td><td>{{ item.phone }}</td><td>{{ item.city }}</td><td>{{ 'Active' if item.is_active else 'Disabled' }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty-state">No recipients registered yet.</p>{% endif %}</div></div></section>
+{% endblock %}

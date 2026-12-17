@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Register as {{ role }}{% endblock %}
+{% block content %}
+<section class="section auth-section"><div class="auth-card panel auth-wide"><span class="eyebrow">JOIN BLOODBRIDGE</span><h1>Create a {{ role }} account</h1><p>Your information is used to manage this demonstration account.</p>
+<div class="role-switch"><a class="{% if role == 'donor' %}active{% endif %}" href="{{ url_for('auth.register', role='donor') }}">Donor</a><a class="{% if role == 'recipient' %}active{% endif %}" href="{{ url_for('auth.register', role='recipient') }}">Recipient</a></div>
+<form class="form-stack" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field-grid"><label>Full name<input name="name" required maxlength="100" autocomplete="name"></label><label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email"></label></div>
+  <div class="field-grid"><label>Phone number<input name="phone" type="tel" required maxlength="20" autocomplete="tel" pattern="[0-9+() .-]{7,20}"></label><label>City<input name="city" required maxlength="100" autocomplete="address-level2"></label></div>
+  {% if role == 'donor' %}<div class="field-grid"><label>Age<input name="age" type="number" min="18" max="100" required></label><label>Blood group<select name="blood_group" required><option value="">Select group</option>{% for group in blood_groups %}<option>{{ group }}</option>{% endfor %}</select></label></div><label class="check-label"><input type="checkbox" name="phone_consent"> I explicitly consent to sharing my phone with an administrator for coordination.</label>{% endif %}
+  <label>Password <span class="label-hint">(at least 8 characters)</span><input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+  <button class="button button-full" type="submit">Create {{ role }} account</button>
+</form><p class="form-foot">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a>.</p></div></section>
+{% endblock %}

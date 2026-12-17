@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Recipient dashboard{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">RECIPIENT DASHBOARD</span><h1>Welcome, {{ session.name }}.</h1><p>Manage your blood requests and view their review status.</p></div></section>
+<section class="section"><div class="container"><div class="dashboard-actions"><a class="button" href="{{ url_for('recipient.request_blood') }}">＋ Submit a blood request</a><a class="button button-outline" href="{{ url_for('main.donors') }}">Find available donors</a></div>
+<div class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>My requests</h2></div><span class="badge">{{ requests|length }} total</span></div>
+{% if requests %}<div class="table-wrap"><table><thead><tr><th>Submitted</th><th>Blood group</th><th>Units</th><th>Hospital / city</th><th>Status</th></tr></thead><tbody>{% for item in requests %}<tr><td>{{ item.created_at }}</td><td><b>{{ item.blood_group }}</b></td><td>{{ item.units }}</td><td>{{ item.hospital }}<small class="table-sub">{{ item.city }}</small></td><td><span class="status status-{{ item.status }}">{{ item.status }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state">You haven’t submitted any requests yet.</div>{% endif %}
+</div><p class="safety-note">Request approval and inventory records do not guarantee blood availability or clinical suitability. Confirm all arrangements with authorized professionals.</p></div></section>
+{% endblock %}

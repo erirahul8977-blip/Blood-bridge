@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Request blood{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">BLOOD REQUEST</span><h1>Submit a request.</h1><p>Provide the details for an administrator to review.</p></div></section>
+<section class="section"><div class="container narrow-copy"><form class="panel form-stack" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field-grid"><label>Blood group<select name="blood_group" required><option value="">Select group</option>{% for group in blood_groups %}<option>{{ group }}</option>{% endfor %}</select></label><label>Units requested<input type="number" name="units" min="1" max="10" required></label></div>
+  <label>Hospital / care facility<input name="hospital" required maxlength="160"></label>
+  <label>City<input name="city" required maxlength="100" value="{{ request.args.get('city', '') }}"></label>
+  <label>Additional information<textarea name="details" maxlength="1000" rows="4" placeholder="Optional context for the administrator"></textarea></label>
+  <div class="notice"><b>Clinical safety</b><p>This request is not a medical order. Blood group compatibility, testing, allocation, and transfusion must be determined by authorized professionals.</p></div>
+  <button class="button" type="submit">Submit for review</button>
+</form></div></section>
+{% endblock %}

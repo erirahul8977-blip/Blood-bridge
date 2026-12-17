@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c62838">
+  <title>BloodBridge · Donate Blood, Save Lives</title>
+  <link rel="icon" type="image/svg+xml" href="../static/images/bloodbridge-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body class="is-entering">
+  <!-- Entrance Splash Overlay -->
+  <div id="entrance-overlay" class="entrance-overlay" aria-hidden="true">
+    <div class="entrance-inner">
+      <div class="entrance-rings">
+        <span></span>
+        <span></span>
+      </div>
+      <div class="entrance-drop-wrap">
+        <svg class="entrance-drop-svg" viewBox="0 0 64 64" width="76" height="76">
+          <path class="drop-outline" fill="#c62838" d="M32 3C25 14 12 28 12 41a20 20 0 0 0 40 0C52 28 39 14 32 3Z"/>
+          <path class="drop-heart" fill="#fff" d="M32 48.5c-1.2-.8-10-6.8-10-12.5a5.8 5.8 0 0 1 10-3.9 5.8 5.8 0 0 1 10 3.9c0 5.7-8.8 11.7-10 12.5Z"/>
+        </svg>
+      </div>
+      <svg class="entrance-ecg" viewBox="0 0 220 44" width="220" height="44">
+        <polyline class="ecg-line" fill="none" stroke="#c62838" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
+          points="0,24 54,24 68,24 78,10 88,36 98,6 108,34 116,24 140,24 152,17 162,24 220,24"/>
+      </svg>
+      <div class="entrance-brand">
+        <strong>Blood<span>Bridge</span></strong>
+        <small>CARE THAT CONNECTS</small>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" data-nav="home">
+        <span class="brand-drop" aria-hidden="true">♥</span>
+        <span>Blood<span>Bridge</span><small>CARE THAT CONNECTS</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">☰</button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="#home" data-nav="home" class="is-active">Home</a>
+        <a href="#inventory" data-nav="inventory">Inventory</a>
+        <a href="#donors" data-nav="donors">Find Donors</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+        <a class="button button-small" href="#portal" data-nav="portal">Donor &amp; Request Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="toast-container" class="container flashes" aria-live="polite"></div>
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view is-active" data-view="home">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="pulse-dot"></span> A COMMUNITY THAT CARES</span>
+            <h1>Donate blood.<br><span>Save lives.</span></h1>
+            <p>BloodBridge brings voluntary donors, recipients, and coordinators closer together with clear stock visibility, privacy-first donor search, and guided request tracking.</p>
+            <div class="hero-actions">
+              <a class="button" href="#portal" data-nav="portal" data-portal-tab="donor">Register as a donor <span aria-hidden="true">→</span></a>
+              <a class="button button-outline" href="#portal" data-nav="portal" data-portal-tab="request">Request blood</a>
+            </div>
+            <div class="hero-note">A little time can make a life-changing difference.</div>
+          </div>
+
+          <div class="hero-art" aria-label="Illustration of a blood donation bag">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-caption art-caption-top">
+              <span class="caption-icon" aria-hidden="true">♥</span>
+              <span>
+                <b>1 Donation = 3 Lives</b>
+                <small>Safe, voluntary &amp; vital</small>
+              </span>
+            </div>
+            <div class="blood-bag">
+              <div class="bag-cap"></div>
+              <div class="bag-label">
+                <span>♥</span>
+                <b>GIVE<br>HOPE</b>
+                <small>ONE DONATION<br>AT A TIME</small>
+              </div>
+              <div class="bag-line"></div>
+              <div class="bag-drop">♥</div>
+            </div>
+            <div class="art-caption">
+              <span class="caption-icon" aria-hidden="true">✚</span>
+              <span>
+                <b>Every donor matters</b>
+                <small>Be someone’s reason to smile</small>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip">
+        <div class="container trust-inner">
+          <span><b id="stat-donors">0</b> available donors</span>
+          <i aria-hidden="true"></i>
+          <span><b id="stat-units">0</b> total blood units tracked</span>
+          <i aria-hidden="true"></i>
+          <span><b id="stat-requests">0</b> active requests awaiting review</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">WHY IT MATTERS</span>
+            <h2>One simple act.<br><span class="text-red">A world of difference.</span></h2>
+            <p>Blood cannot be manufactured. It depends on generous people choosing to give.</p>
+          </div>
+          <div class="card-grid three">
+            <article class="feature-card">
+              <div class="icon-circle" aria-hidden="true">♡</div>
+              <h3>Give with purpose</h3>
+              <p>Join a caring community and make your willingness to donate visible whenever you are available.</p>
+            </article>
+            <article class="feature-card">
+              <div class="icon-circle" aria-hidden="true">✚</div>
+              <h3>Privacy-first connection</h3>
+              <p>Recipients can search participating donors by blood group and city without exposing personal phone numbers publicly.</p>
+            </article>
+            <article class="feature-card">
+              <div class="icon-circle" aria-hidden="true">⌂</div>
+              <h3>Live coordination</h3>
+              <p>Keep blood inventory, donor availability, and request approvals organized in one unified dashboard.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tint">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">COMPATIBILITY EXPLORER</span>
+            <h2>Learn how <span class="text-red">blood types</span> connect.</h2>
+            <p>Select a blood group below to explore standard red-cell donation and receiving compatibility (for educational reference only).</p>
+          </div>
+          <div class="compat-box panel">
+            <div class="compat-pills" role="group" aria-label="Select blood group"></div>
+            <div class="compat-details" id="compat-details"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">HOW IT WORKS</span>
+            <h2>Good things happen <span class="text-red">together.</span></h2>
+          </div>
+          <div class="steps-grid">
+            <article class="step">
+              <span>01</span>
+              <h3>Register &amp; share availability</h3>
+              <p>Join as a voluntary donor or submit a recipient blood request with location and urgency details.</p>
+            </article>
+            <article class="step">
+              <span>02</span>
+              <h3>Connect responsibly</h3>
+              <p>Search local donor availability and check real-time demonstration blood stock across all eight blood groups.</p>
+            </article>
+            <article class="step">
+              <span>03</span>
+              <h3>Professionals take over</h3>
+              <p>Authorized medical professionals handle clinical screening, cross-matching, and safe transfusion fulfillment.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container cta-inner">
+          <div>
+            <span class="eyebrow eyebrow-light">BE THE BRIDGE</span>
+            <h2>Someone out there needs your kindness.</h2>
+            <p>Explore live inventory, register as a donor, or submit a request today.</p>
+          </div>
+          <a class="button button-white" href="#portal" data-nav="portal" data-portal-tab="donor">Join BloodBridge <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </section>
+
+    <!-- INVENTORY VIEW -->
+    <section id="view-inventory" class="view" data-view="inventory" hidden>
+      <section class="page-hero compact">
+        <div class="container">
+          <span class="eyebrow">DEMONSTRATION STOCK LEDGER</span>
+          <h1>Blood <span class="text-red">Inventory</span></h1>
+          <p>Current demonstration units across all eight blood groups. Updates automatically when requests are approved or restocked in the portal.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="toolbar">
+            <div class="filter-chips" id="inventory-filter">
+              <button type="button" class="chip is-active" data-status="all">All Groups</button>
+              <button type="button" class="chip" data-status="healthy">Healthy (4+ units)</button>
+              <button type="button" class="chip" data-status="low">Low (1–3 units)</button>
+              <button type="button" class="chip" data-status="critical">Out of Stock (0)</button>
+            </div>
+            <a class="button button-small" href="#portal" data-nav="portal" data-portal-tab="admin">Manage Stock in Admin</a>
+          </div>
+          <div id="inventory-grid" class="inventory-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- DONORS VIEW -->
+    <section id="view-donors" class="view" data-view="donors" hidden>
+      <section class="page-hero compact">
+        <div class="container">
+          <span class="eyebrow">PRIVACY-CONSCIOUS DIRECTORY</span>
+          <h1>Find <span class="text-red">Voluntary Donors</span></h1>
+          <p>Filter registered donors by blood group, city, and availability. Personal phone numbers are kept private and visible only to coordinators.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <form id="donor-search-form" class="panel filter-bar">
+            <label>
+              Blood Group
+              <select id="search-blood-group">
+                <option value="">All groups</option>
+              </select>
+            </label>
+            <label>
+              City
+              <input id="search-city" type="text" placeholder="e.g. Springfield">
+            </label>
+            <label>
+              Availability
+              <select id="search-availability">
+                <option value="available">Available only</option>
+                <option value="all">All donors</option>
+              </select>
+            </label>
+            <div class="filter-actions">
+              <button type="submit" class="button button-small">Search</button>
+              <button type="button" id="reset-donor-search" class="button button-small button-muted">Reset</button>
+            </div>
+          </form>
+          <div id="donor-results-count" class="results-meta"></div>
+          <div id="donor-list" class="card-grid three"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- PORTAL VIEW -->
+    <section id="view-portal" class="view" data-view="portal" hidden>
+      <section class="page-hero compact">
+        <div class="container">
+          <span class="eyebrow">INTERACTIVE WORKSPACE</span>
+          <h1>Donor, Recipient &amp; <span class="text-red">Admin Portal</span></h1>
+          <p>Try the full workflow locally in your browser: register donors, submit blood requests, and review or approve requests as an administrator.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="portal-tabs" role="tablist" aria-label="Portal sections">
+            <button type="button" class="portal-tab is-active" role="tab" aria-selected="true" data-tab="donor">Register Donor</button>
+            <button type="button" class="portal-tab" role="tab" aria-selected="false" data-tab="request">Request Blood</button>
+            <button type="button" class="portal-tab" role="tab" aria-selected="false" data-tab="admin">Coordinator Review</button>
+          </div>
+
+          <!-- Donor Tab -->
+          <div id="tab-donor" class="portal-panel is-active">
+            <div class="form-layout">
+              <div>
+                <span class="eyebrow">VOLUNTARY DONATION</span>
+                <h2>Become a listed donor</h2>
+                <p>Add your details to the demonstration directory. Your phone number is stored privately and never displayed in public donor searches.</p>
+                <div class="notice">
+                  <strong>Demo persistence</strong>
+                  <p>Entries are saved in your browser’s local storage so your changes remain active as you browse.</p>
+                </div>
+              </div>
+              <form id="donor-register-form" class="panel form-stack">
+                <label>
+                  Full Name
+                  <input name="name" type="text" required maxlength="80" placeholder="Alex Rivera">
+                </label>
+                <div class="two-col">
+                  <label>
+                    Blood Group
+                    <select name="bloodGroup" id="donor-blood-group" required></select>
+                  </label>
+                  <label>
+                    Age (18–65)
+                    <input name="age" type="number" min="18" max="65" required value="26">
+                  </label>
+                </div>
+                <div class="two-col">
+                  <label>
+                    City
+                    <input name="city" type="text" required maxlength="60" placeholder="Springfield">
+                  </label>
+                  <label>
+                    Phone (private to coordinators)
+                    <input name="phone" type="tel" required maxlength="25" placeholder="555-0148">
+                  </label>
+                </div>
+                <label class="checkbox-row">
+                  <input name="available" type="checkbox" checked>
+                  <span>Currently available to donate</span>
+                </label>
+                <button type="submit" class="button">Register Donor</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Request Tab -->
+          <div id="tab-request" class="portal-panel" hidden>
+            <div class="form-layout">
+              <div>
+                <span class="eyebrow">RECIPIENT REQUEST</span>
+                <h2>Submit a blood request</h2>
+                <p>Submit a demonstration request for a specific blood group and unit count. Track its approval status in real time below.</p>
+                <div class="panel mini-list-panel">
+                  <h3>Recent Requests</h3>
+                  <div id="recent-requests-list" class="stack-sm"></div>
+                </div>
+              </div>
+              <form id="blood-request-form" class="panel form-stack">
+                <label>
+                  Patient / Requester Name
+                  <input name="requester" type="text" required maxlength="80" placeholder="Jordan Lee">
+                </label>
+                <div class="two-col">
+                  <label>
+                    Blood Group Needed
+                    <select name="bloodGroup" id="request-blood-group" required></select>
+                  </label>
+                  <label>
+                    Units Needed (1–6)
+                    <input name="units" type="number" min="1" max="6" value="2" required>
+                  </label>
+                </div>
+                <div class="two-col">
+                  <label>
+                    City / Hospital Area
+                    <input name="city" type="text" required maxlength="60" placeholder="Springfield">
+                  </label>
+                  <label>
+                    Urgency
+                    <select name="urgency" required>
+                      <option value="Routine">Routine</option>
+                      <option value="Urgent">Urgent</option>
+                      <option value="Critical">Critical</option>
+                    </select>
+                  </label>
+                </div>
+                <label>
+                  Notes
+                  <textarea name="notes" rows="3" maxlength="250" placeholder="Optional non-clinical coordination notes"></textarea>
+                </label>
+                <button type="submit" class="button">Submit Blood Request</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Admin Tab -->
+          <div id="tab-admin" class="portal-panel" hidden>
+            <div class="admin-grid">
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h3>Pending &amp; Processed Requests</h3>
+                    <p class="muted-text">Approving a request automatically deducts units from demonstration inventory when stock is sufficient.</p>
+                  </div>
+                  <button type="button" id="reset-demo-data" class="button button-small button-muted">Reset Demo Data</button>
+                </div>
+                <div id="admin-requests-list" class="stack-sm"></div>
+              </div>
+              <div class="panel">
+                <h3>Quick Stock Adjustment</h3>
+                <p class="muted-text">Record verified unit additions or update demonstration stock levels.</p>
+                <div id="admin-stock-controls" class="stock-controls"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ABOUT VIEW -->
+    <section id="view-about" class="view" data-view="about" hidden>
+      <section class="page-hero compact">
+        <div class="container">
+          <span class="eyebrow">OUR MISSION</span>
+          <h1>About <span class="text-red">BloodBridge</span></h1>
+          <p>Designed to demonstrate how communities can coordinate voluntary blood donations responsibly, transparently, and securely.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container narrow-copy">
+          <h2>Built around privacy and clarity</h2>
+          <p>BloodBridge separates public discovery from operational coordination. Public visitors can search voluntary donors by blood group and city without seeing private phone numbers, while coordinators review requests against available inventory before fulfillment.</p>
+          <h2>Eligibility &amp; clinical boundaries</h2>
+          <p>In real-world healthcare settings, blood donation eligibility, infectious disease screening, ABO/Rh cross-matching, and transfusion release are performed exclusively by licensed blood banks and hospital laboratories.</p>
+          <div class="notice">
+            <strong>Educational Demonstration Notice</strong>
+            <p>BloodBridge is an educational and academic demonstration project. It is not a certified medical system and must never be used to make clinical compatibility, donor eligibility, or transfusion decisions.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- CONTACT VIEW -->
+    <section id="view-contact" class="view" data-view="contact" hidden>
+      <section class="page-hero compact">
+        <div class="container">
+          <span class="eyebrow">GET IN TOUCH</span>
+          <h1>Contact <span class="text-red">BloodBridge</span></h1>
+          <p>Questions about blood drives, coordination workflows, or demonstration data? Send a message below.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container form-layout">
+          <div>
+            <h2>Community Coordination Desk</h2>
+            <p>Messages submitted here are recorded locally in your browser for demonstration purposes.</p>
+            <div class="contact-detail">
+              <strong>Email</strong>
+              <span>hello@bloodbridge.local</span>
+            </div>
+            <div class="contact-detail">
+              <strong>Hours</strong>
+              <span>Monday – Saturday · 08:00 – 18:00</span>
+            </div>
+            <div class="contact-detail">
+              <strong>Saved Messages</strong>
+              <span id="contact-count">0 messages recorded locally</span>
+            </div>
+          </div>
+          <form id="contact-form" class="panel form-stack">
+            <label>
+              Your Name
+              <input name="name" type="text" required maxlength="80" placeholder="Sam Taylor">
+            </label>
+            <label>
+              Email Address
+              <input name="email" type="email" required maxlength="120" placeholder="sam@example.com">
+            </label>
+            <label>
+              Message
+              <textarea name="message" rows="4" required maxlength="500" placeholder="How can our coordination team help?"></textarea>
+            </label>
+            <button type="submit" class="button">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <section class="safety-note container">
+      <b>Important:</b> BloodBridge is an academic demonstration system, not a certified blood bank. It does not determine clinical compatibility or donor eligibility.
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-footer" href="#home" data-nav="home">
+          <span class="brand-drop" aria-hidden="true">♥</span>
+          <span>Blood<span>Bridge</span><small>CARE THAT CONNECTS</small></span>
+        </a>
+        <p>Connecting people and communities through voluntary blood donation.</p>
+      </div>
+      <div>
+        <strong>Explore</strong>
+        <a href="#inventory" data-nav="inventory">Blood inventory</a>
+        <a href="#donors" data-nav="donors">Find donors</a>
+        <a href="#portal" data-nav="portal">Donor &amp; request portal</a>
+        <a href="#about" data-nav="about">About us</a>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <span>hello@bloodbridge.local</span>
+        <span>Academic demonstration project</span>
+        <a href="#contact" data-nav="contact">Send a message</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 BloodBridge · For educational use only. Clinical decisions belong to authorized professionals.</div>
+  </footer>
+</body>
+</html>

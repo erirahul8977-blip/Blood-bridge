@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}About us{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">ABOUT BLOODBRIDGE</span><h1>Care, connected.</h1><p>A learning project built around a real community need: making voluntary blood donation easier to coordinate.</p></div></section>
+<section class="section"><div class="container narrow-copy"><h2>Our purpose</h2><p>BloodBridge is an academic web application that demonstrates how donors, recipients, and administrators can organize donation availability, requests, and inventory records through a simple digital platform.</p><h2>Built with responsibility</h2><p>The platform only supports coordination and record keeping. It never makes eligibility, compatibility, testing, allocation, or transfusion decisions. Those decisions and actions must always be made by authorized healthcare and blood-bank professionals.</p><div class="notice"><b>Privacy by design</b><p>Donor search shows blood group and city only. A donor’s phone number is not publicly disclosed. Administrators may manage operational records as part of the demonstration.</p></div><a class="button" href="{{ url_for('auth.register', role='donor') }}">Join the community</a></div></section>
+{% endblock %}

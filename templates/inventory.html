@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Blood inventory{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">COMMUNITY RECORDS</span><h1>Blood inventory.</h1><p>Demonstration quantities recorded by BloodBridge administrators.</p></div></section>
+<section class="section"><div class="container"><div class="notice inventory-notice"><b>Not live clinical stock.</b><p>These academic records do not confirm safe, screened, compatible, or transfusable blood. Confirm all stock with an authorized blood bank.</p></div><div class="inventory-grid">{% for item in inventory %}<article class="inventory-card"><div class="inventory-mark">✚</div><div><span>{{ item.blood_group }}</span><strong>{{ item.units }} <small>units</small></strong></div></article>{% endfor %}</div></div></section>
+{% endblock %}
